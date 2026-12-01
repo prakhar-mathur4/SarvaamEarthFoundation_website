@@ -1,0 +1,116 @@
+// Lead form for CSR partnership enquiries.
+
+"use client";
+
+import { useState } from "react";
+import { focusAreas } from "@/content/focusAreas";
+
+export default function CSRLeadForm() {
+  const [state, setState] = useState({
+    name: "",
+    company: "",
+    designation: "",
+    email: "",
+    phone: "",
+    interest: focusAreas[0].slug,
+    budget: "₹10L – ₹50L",
+    message: "",
+  });
+  const [sent, setSent] = useState(false);
+
+  // NOTE: no backend wired. Would POST to a CRM / HubSpot / email service in production.
+  const submit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setSent(true);
+  };
+
+  if (sent) {
+    return (
+      <div className="rounded-3xl border border-line bg-white p-10 text-center">
+        <div className="mx-auto h-14 w-14 rounded-full bg-accent/10 text-accent flex items-center justify-center font-display text-2xl">
+          ✓
+        </div>
+        <h3 className="mt-5 font-display text-3xl">Thank you.</h3>
+        <p className="mt-3 text-mute max-w-md mx-auto">
+          Our partnerships team will come back to you within two business days with a tailored partnership deck.
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <form onSubmit={submit} className="rounded-3xl border border-line bg-white p-6 md:p-10 space-y-5">
+      <div className="grid md:grid-cols-2 gap-4">
+        <Field label="Your name" value={state.name} onChange={(v) => setState({ ...state, name: v })} required />
+        <Field label="Company" value={state.company} onChange={(v) => setState({ ...state, company: v })} required />
+        <Field label="Designation" value={state.designation} onChange={(v) => setState({ ...state, designation: v })} />
+        <Field label="Work email" type="email" value={state.email} onChange={(v) => setState({ ...state, email: v })} required />
+        <Field label="Phone" type="tel" value={state.phone} onChange={(v) => setState({ ...state, phone: v })} />
+        <Select
+          label="Interested in"
+          value={state.interest}
+          onChange={(v) => setState({ ...state, interest: v })}
+          options={focusAreas.map((f) => ({ label: f.title, value: f.slug }))}
+        />
+        <Select
+          label="Indicative budget"
+          value={state.budget}
+          onChange={(v) => setState({ ...state, budget: v })}
+          options={[
+            { label: "₹10L – ₹50L", value: "₹10L – ₹50L" },
+            { label: "₹50L – ₹1 Cr", value: "₹50L – ₹1 Cr" },
+            { label: "₹1 Cr – ₹5 Cr", value: "₹1 Cr – ₹5 Cr" },
+            { label: "₹5 Cr+", value: "₹5 Cr+" },
+            { label: "Not sure yet", value: "Not sure yet" },
+          ]}
+        />
+      </div>
+      <TextArea label="Tell us a bit more" value={state.message} onChange={(v) => setState({ ...state, message: v })} />
+      <button type="submit" className="btn-primary w-full">
+        Start the conversation
+      </button>
+    </form>
+  );
+}
+
+function Field({ label, value, onChange, type = "text", required }: { label: string; value: string; onChange: (v: string) => void; type?: string; required?: boolean }) {
+  return (
+    <label className="block">
+      <span className="eyebrow block mb-2">
+        {label}
+        {required && <span className="text-brand"> *</span>}
+      </span>
+      <input
+        type={type}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        required={required}
+        className="w-full px-4 py-3 rounded-xl border border-line bg-white"
+      />
+    </label>
+  );
+}
+
+function Select({ label, value, onChange, options }: { label: string; value: string; onChange: (v: string) => void; options: { label: string; value: string }[] }) {
+  return (
+    <label className="block">
+      <span className="eyebrow block mb-2">{label}</span>
+      <select value={value} onChange={(e) => onChange(e.target.value)} className="w-full px-4 py-3 rounded-xl border border-line bg-white">
+        {options.map((o) => (
+          <option key={o.value} value={o.value}>
+            {o.label}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+}
+
+function TextArea({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) {
+  return (
+    <label className="block">
+      <span className="eyebrow block mb-2">{label}</span>
+      <textarea value={value} onChange={(e) => onChange(e.target.value)} rows={4} className="w-full px-4 py-3 rounded-xl border border-line bg-white" />
+    </label>
+  );
+}
