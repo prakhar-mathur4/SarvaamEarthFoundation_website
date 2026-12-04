@@ -13,9 +13,19 @@ import { cn } from "@/lib/cn";
 export default function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
 
+  // Hide the header while scrolling down, bring it back as soon as the user scrolls up.
   useEffect(() => {
-    const handler = () => setScrolled(window.scrollY > 8);
+    let lastY = window.scrollY;
+    const handler = () => {
+      const y = window.scrollY;
+      setScrolled(y > 8);
+      if (y < 160) setHidden(false);
+      else if (y > lastY + 4) setHidden(true);
+      else if (y < lastY - 4) setHidden(false);
+      lastY = y;
+    };
     handler();
     window.addEventListener("scroll", handler, { passive: true });
     return () => window.removeEventListener("scroll", handler);
@@ -29,9 +39,11 @@ export default function Header() {
   }, [open]);
 
   return (
+    <>
     <header
       className={cn(
-        "sticky top-0 z-50 transition-colors duration-200 border-b",
+        "sticky top-0 z-50 transition-[transform,background-color,border-color] duration-300 border-b",
+        hidden && !open && "-translate-y-full",
         scrolled ? "bg-ivory/95 backdrop-blur border-line" : "bg-ivory/80 backdrop-blur border-transparent"
       )}
     >
@@ -41,16 +53,16 @@ export default function Header() {
           <span className="hidden sm:inline">EN · HI (coming soon)</span>
         </Container>
       </div>
-      <Container className="flex items-center justify-between py-4">
+      <Container className="flex items-center justify-between py-1.5">
         <Link href="/" className="flex items-center gap-2 font-display text-xl font-semibold tracking-tight">
           <Image
-            src="/sarvaam-logo.png"
+            src="/sarvaam-logo.jpg"
             alt={`${site.shortName} logo`}
-            width={1583}
-            height={1290}
+            width={1046}
+            height={1095}
             priority
             unoptimized
-            className="h-14 w-auto object-contain"
+            className="h-24 w-auto object-contain mix-blend-multiply"
           />
         </Link>
         <nav className="hidden lg:flex items-center gap-7 text-sm">
@@ -78,9 +90,10 @@ export default function Header() {
           <Menu className="h-6 w-6" />
         </button>
       </Container>
+    </header>
 
       {open && (
-        <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true">
+        <div className="fixed inset-0 z-[60] lg:hidden" role="dialog" aria-modal="true">
           <div className="absolute inset-0 bg-ink/40" onClick={() => setOpen(false)} />
           <div className="absolute inset-y-0 right-0 w-[86%] max-w-sm bg-ivory flex flex-col">
             <div className="flex items-center justify-between px-6 py-4 border-b border-line">
@@ -131,7 +144,7 @@ export default function Header() {
           </div>
         </div>
       )}
-    </header>
+    </>
   );
 }
 

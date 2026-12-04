@@ -15,7 +15,7 @@ export default function PolicyPage({ title, subtitle, effective, children }: Pro
   return (
     <>
       <Hero
-        image="https://images.unsplash.com/photo-1554224155-1696413565d3?q=80&w=2000&auto=format&fit=crop"
+        image="https://images.unsplash.com/photo-1765994898026-4fa84ade4a61?q=80&w=2000&auto=format&fit=crop"
         eyebrow="Policy"
         title={title}
         subtitle={subtitle}

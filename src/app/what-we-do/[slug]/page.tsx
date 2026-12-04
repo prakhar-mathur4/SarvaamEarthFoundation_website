@@ -110,7 +110,8 @@ export default function FocusAreaPage({ params }: { params: { slug: string } }) 
               More stories →
             </Link>
           </div>
-          <div className="grid md:grid-cols-3 gap-10">
+          {/* Mobile: swipeable horizontal row. md+: grid. */}
+          <div className="flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-px-5 no-scrollbar -mx-5 px-5 pb-2 sm:-mx-6 sm:px-6 sm:scroll-px-6 [&>*]:w-[82%] [&>*]:shrink-0 [&>*]:snap-start sm:[&>*]:w-[46%] md:mx-0 md:px-0 md:pb-0 md:grid md:gap-10 md:overflow-visible md:[&>*]:w-auto md:grid-cols-3">
             {fallbackStories.map((s) => (
               <StoryCard key={s.slug} story={s} />
             ))}

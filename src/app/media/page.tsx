@@ -23,7 +23,7 @@ export default function MediaPage() {
   return (
     <>
       <Hero
-        image="https://images.unsplash.com/photo-1495020689067-958852a7765e?q=80&w=2000&auto=format&fit=crop"
+        image="https://images.unsplash.com/photo-1552012086-18eece80a2d9?q=80&w=2000&auto=format&fit=crop"
         eyebrow="Media & news"
         title="In the news."
         subtitle="Press releases, mainstream coverage and the Sarvaam press kit. Media enquiries: press@sarvaamearthfoundation.org"

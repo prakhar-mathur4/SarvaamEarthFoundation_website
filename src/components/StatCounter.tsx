@@ -53,7 +53,7 @@ export default function StatCounter({ stat }: { stat: Stat }) {
   return (
     <div ref={ref} className="border-t border-line pt-6 md:pt-8">
       <div className="font-display text-5xl md:text-6xl text-ink tracking-tight">{formatted}</div>
-      <div className="mt-2 text-sm text-mute uppercase tracking-widest">{stat.label}</div>
+      <div className="mt-2 text-xs sm:text-sm text-mute uppercase tracking-widest break-words">{stat.label}</div>
     </div>
   );
 }

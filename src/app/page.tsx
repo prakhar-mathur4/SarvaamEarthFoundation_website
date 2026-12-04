@@ -24,7 +24,7 @@ export default function HomePage() {
     <>
       {/* Section 2 — Hero (Section 1 header lives in layout) */}
       <Hero
-        image="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=2000&auto=format&fit=crop"
+        image="https://images.unsplash.com/photo-1629872928185-171e13c8e58b?q=80&w=2000&auto=format&fit=crop"
         eyebrow="Sarvaam Earth Foundation"
         title={<>Building a more equitable world, <em className="not-italic text-brand">one community at a time.</em></>}
         subtitle="We work alongside 150+ communities across 12 Indian states on education, healthcare, livelihoods, women empowerment, environment and grassroots institutions."
@@ -85,7 +85,8 @@ export default function HomePage() {
               View all programs <ArrowRight className="h-4 w-4" aria-hidden />
             </Link>
           </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {/* Mobile: swipeable horizontal row. md+: grid. */}
+          <div className="flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-px-5 no-scrollbar -mx-5 px-5 pb-2 sm:-mx-6 sm:px-6 sm:scroll-px-6 [&>*]:w-[82%] [&>*]:shrink-0 [&>*]:snap-start sm:[&>*]:w-[46%] md:mx-0 md:px-0 md:pb-0 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:[&>*]:w-auto lg:grid-cols-3">
             {focusAreas.map((area) => (
               <ProgramCard key={area.slug} area={area} />
             ))}
@@ -125,7 +126,8 @@ export default function HomePage() {
               All stories <ArrowRight className="h-4 w-4" aria-hidden />
             </Link>
           </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
+          {/* Mobile: swipeable horizontal row. md+: grid. */}
+          <div className="flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-px-5 no-scrollbar -mx-5 px-5 pb-2 sm:-mx-6 sm:px-6 sm:scroll-px-6 [&>*]:w-[82%] [&>*]:shrink-0 [&>*]:snap-start sm:[&>*]:w-[46%] md:mx-0 md:px-0 md:pb-0 md:grid md:gap-10 md:overflow-visible md:[&>*]:w-auto md:grid-cols-2 lg:grid-cols-3">
             {stories.slice(0, 3).map((s) => (
               <StoryCard key={s.slug} story={s} />
             ))}
@@ -139,7 +141,7 @@ export default function HomePage() {
           <CampaignProgress
             title="Educate 1,000 girls this year"
             excerpt="Across six states, we're committing to keep 1,000 adolescent girls in school with scholarships, learning kits and mentors. Will you join us?"
-            image="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=1600&auto=format&fit=crop"
+            image="https://images.unsplash.com/photo-1572847748080-bac263fae977?q=80&w=1600&auto=format&fit=crop"
             raised={6240000}
             goal={10000000}
             donors={1842}

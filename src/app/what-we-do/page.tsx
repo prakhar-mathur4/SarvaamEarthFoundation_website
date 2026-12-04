@@ -17,14 +17,15 @@ export default function WhatWeDoPage() {
   return (
     <>
       <Hero
-        image="https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?q=80&w=2000&auto=format&fit=crop"
+        image="https://images.unsplash.com/photo-1616610269931-04d58b579ddf?q=80&w=2000&auto=format&fit=crop"
         eyebrow="What we do"
         title="Six focus areas. One theory of change."
         subtitle="We work where the needs intersect — because education without health, or livelihoods without institutions, don't hold. Our programmes are designed to reinforce each other."
       />
       <Section tone="ivory">
         <Container>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {/* Mobile: swipeable horizontal row. md+: grid. */}
+          <div className="flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-px-5 no-scrollbar -mx-5 px-5 pb-2 sm:-mx-6 sm:px-6 sm:scroll-px-6 [&>*]:w-[82%] [&>*]:shrink-0 [&>*]:snap-start sm:[&>*]:w-[46%] md:mx-0 md:px-0 md:pb-0 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:[&>*]:w-auto lg:grid-cols-3">
             {focusAreas.map((area) => (
               <ProgramCard key={area.slug} area={area} />
             ))}

@@ -17,7 +17,7 @@ export const focusAreas: FocusArea[] = [
     slug: "education",
     title: "Education",
     blurb: "Foundational literacy, learning recovery and teacher capacity in India's most underserved blocks.",
-    image: "https://images.unsplash.com/photo-1580582932707-520aed937b7b?q=80&w=1600&auto=format&fit=crop",
+    image: "https://images.unsplash.com/photo-1692269725911-87697c558be1?q=80&w=1600&auto=format&fit=crop",
     challenge:
       "Nearly 50% of Grade 5 children in rural India cannot read a Grade 2 text. Learning loss from the pandemic has pushed a generation further behind.",
     approach:
@@ -53,7 +53,7 @@ export const focusAreas: FocusArea[] = [
     slug: "healthcare",
     title: "Healthcare",
     blurb: "Last-mile maternal, child and adolescent health through a cadre of trained community health workers.",
-    image: "https://images.unsplash.com/photo-1631815588090-d4bfec5b1ccb?q=80&w=1600&auto=format&fit=crop",
+    image: "https://images.unsplash.com/photo-1659718282969-04b841e139db?q=80&w=1600&auto=format&fit=crop",
     challenge:
       "India's rural health infrastructure is stretched thin. Mothers travel hours for antenatal check-ups and nearly one in three children under five is stunted.",
     approach:
@@ -89,7 +89,7 @@ export const focusAreas: FocusArea[] = [
     slug: "livelihoods",
     title: "Livelihoods & Skilling",
     blurb: "Dignified work and sustainable enterprise for young adults and rural artisans.",
-    image: "https://images.unsplash.com/photo-1562564055-71e051d33c19?q=80&w=1600&auto=format&fit=crop",
+    image: "https://images.unsplash.com/photo-1719154717733-d37860cdee24?q=80&w=1600&auto=format&fit=crop",
     challenge:
       "Over 12 million young Indians enter the workforce each year. Fewer than one in four has formal skills training and many drift into informal, low-wage work.",
     approach:
@@ -125,7 +125,7 @@ export const focusAreas: FocusArea[] = [
     slug: "women-empowerment",
     title: "Women Empowerment",
     blurb: "Collectivisation, leadership and economic power for women in rural India.",
-    image: "https://images.unsplash.com/photo-1544717305-2782549b5136?q=80&w=1600&auto=format&fit=crop",
+    image: "https://images.unsplash.com/photo-1641749572766-08a4c9dadebd?q=80&w=1600&auto=format&fit=crop",
     challenge:
       "Female labour force participation in rural India hovers at 25%. Women-led decision making in gram panchayats, cooperatives and households remains systematically under-represented.",
     approach:
@@ -161,7 +161,7 @@ export const focusAreas: FocusArea[] = [
     slug: "environment",
     title: "Environment",
     blurb: "Water security, regenerative agriculture and climate resilience for frontline communities.",
-    image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=1600&auto=format&fit=crop",
+    image: "https://images.unsplash.com/photo-1633410195091-bd66114cef5f?q=80&w=1600&auto=format&fit=crop",
     challenge:
       "Half of India faces water stress. Smallholder farmers absorb climate shocks with almost no safety net, and ecosystem restoration is still treated as an afterthought.",
     approach:
@@ -197,7 +197,7 @@ export const focusAreas: FocusArea[] = [
     slug: "grassroots",
     title: "Grassroots Institutions",
     blurb: "Strengthening the panchayats, cooperatives and local non-profits that shape everyday life.",
-    image: "https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?q=80&w=1600&auto=format&fit=crop",
+    image: "https://images.unsplash.com/photo-1661860484441-f48246604d72?q=80&w=1600&auto=format&fit=crop",
     challenge:
       "The last-mile delivery of welfare, entitlements and services still depends on under-resourced panchayats, cooperatives and local non-profits. Their capacity is the bottleneck for scale.",
     approach:

@@ -40,7 +40,7 @@ export default function CorporatePage() {
   return (
     <>
       <Hero
-        image="https://images.unsplash.com/photo-1600880292089-90a7e086ee0c?q=80&w=2000&auto=format&fit=crop"
+        image="https://images.unsplash.com/photo-1577962917302-cd874c4e31d2?q=80&w=2000&auto=format&fit=crop"
         eyebrow="Corporate & CSR"
         title="A partner that respects your time, your board, and your ESG commitments."
         subtitle="Since 2020, we've partnered with 20+ Indian and multinational companies to deploy over ₹120 Cr in programmatic spending."

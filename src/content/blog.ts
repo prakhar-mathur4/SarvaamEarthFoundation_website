@@ -21,7 +21,7 @@ export const blog: BlogPost[] = [
     date: "2025-10-28",
     readTime: "8 min read",
     category: "Women Empowerment",
-    image: "https://images.unsplash.com/photo-1544717305-2782549b5136?q=80&w=1600&auto=format&fit=crop",
+    image: "https://images.unsplash.com/photo-1641749572766-08a4c9dadebd?q=80&w=1600&auto=format&fit=crop",
   },
   {
     slug: "designing-with-the-system-not-around-it",
@@ -32,7 +32,7 @@ export const blog: BlogPost[] = [
     date: "2025-10-04",
     readTime: "12 min read",
     category: "Education",
-    image: "https://images.unsplash.com/photo-1580582932707-520aed937b7b?q=80&w=1600&auto=format&fit=crop",
+    image: "https://images.unsplash.com/photo-1692269725911-87697c558be1?q=80&w=1600&auto=format&fit=crop",
   },
   {
     slug: "the-case-for-watershed-first-planning",
@@ -43,7 +43,7 @@ export const blog: BlogPost[] = [
     date: "2025-09-12",
     readTime: "7 min read",
     category: "Environment",
-    image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=1600&auto=format&fit=crop",
+    image: "https://images.unsplash.com/photo-1633410195091-bd66114cef5f?q=80&w=1600&auto=format&fit=crop",
   },
   {
     slug: "measuring-what-matters-in-skilling",
@@ -54,7 +54,7 @@ export const blog: BlogPost[] = [
     date: "2025-08-19",
     readTime: "9 min read",
     category: "Livelihoods",
-    image: "https://images.unsplash.com/photo-1573165706511-3ffde6b1ea89?q=80&w=1600&auto=format&fit=crop",
+    image: "https://images.unsplash.com/photo-1640292343595-889db1c8262e?q=80&w=1600&auto=format&fit=crop",
   },
   {
     slug: "first-1000-days-field-notes",
@@ -65,7 +65,7 @@ export const blog: BlogPost[] = [
     date: "2025-07-02",
     readTime: "6 min read",
     category: "Healthcare",
-    image: "https://images.unsplash.com/photo-1631815587646-b85a1bb027e1?q=80&w=1600&auto=format&fit=crop",
+    image: "https://images.unsplash.com/photo-1723005315946-4ba11c55de39?q=80&w=1600&auto=format&fit=crop",
   },
   {
     slug: "a-manifesto-for-local-institutions",
@@ -76,6 +76,6 @@ export const blog: BlogPost[] = [
     date: "2025-06-10",
     readTime: "10 min read",
     category: "Grassroots",
-    image: "https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?q=80&w=1600&auto=format&fit=crop",
+    image: "https://images.unsplash.com/photo-1661860484441-f48246604d72?q=80&w=1600&auto=format&fit=crop",
   },
 ];

@@ -17,7 +17,7 @@ export default function BlogPage() {
   return (
     <>
       <Hero
-        image="https://images.unsplash.com/photo-1455390582262-044cdead277a?q=80&w=2000&auto=format&fit=crop"
+        image="https://images.unsplash.com/photo-1569249109757-93dd819b0e3b?q=80&w=2000&auto=format&fit=crop"
         eyebrow="Blog"
         title="Field notes from the team."
         subtitle="Essays, reflections and ideas from the people doing the work."

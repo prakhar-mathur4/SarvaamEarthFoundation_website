@@ -23,7 +23,7 @@ export default function AboutPage() {
   return (
     <>
       <Hero
-        image="https://images.unsplash.com/photo-1526976668912-1a811878dd37?q=80&w=2000&auto=format&fit=crop"
+        image="https://images.unsplash.com/photo-1776507178418-b9b689a1ad73?q=80&w=2000&auto=format&fit=crop"
         eyebrow="About Us"
         title="A foundation built on proximity to the problem."
         subtitle="We were founded in 2020 on a simple idea — the best development work is done with communities, not for them. Five years on, that is still our only working theory."
@@ -35,7 +35,7 @@ export default function AboutPage() {
           <div className="md:col-span-2">
             <div className="relative aspect-[4/5] rounded-2xl overflow-hidden max-w-sm mx-auto md:max-w-none md:mx-0">
               <Image
-                src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=1000&auto=format&fit=crop"
+                src="https://images.unsplash.com/photo-1637589267610-6c66fc2a086b?q=80&w=1000&auto=format&fit=crop"
                 alt="Founder portrait placeholder"
                 fill
                 sizes="(min-width: 768px) 40vw, 100vw"

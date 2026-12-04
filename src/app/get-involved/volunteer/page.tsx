@@ -56,7 +56,7 @@ export default function VolunteerPage() {
   return (
     <>
       <Hero
-        image="https://images.unsplash.com/photo-1560439514-4e9645039924?q=80&w=2000&auto=format&fit=crop"
+        image="https://images.unsplash.com/photo-1707721690544-781fe6ede937?q=80&w=2000&auto=format&fit=crop"
         eyebrow="Volunteer & Fellowship"
         title="The best way to understand this work is to do some of it."
         subtitle="Roles span field-based fellowships, remote skilled volunteering and in-person mentorship. We are hiring year-round."

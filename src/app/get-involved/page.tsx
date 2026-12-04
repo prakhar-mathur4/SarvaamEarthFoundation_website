@@ -47,7 +47,7 @@ export default function GetInvolvedPage() {
   return (
     <>
       <Hero
-        image="https://images.unsplash.com/photo-1544717305-2782549b5136?q=80&w=2000&auto=format&fit=crop"
+        image="https://images.unsplash.com/photo-1708592175348-e40b036b392d?q=80&w=2000&auto=format&fit=crop"
         eyebrow="Get involved"
         title="There is more than one way to join this work."
         subtitle="Whether you have ₹500 or five years, your contribution shapes a village's trajectory. Pick a path."

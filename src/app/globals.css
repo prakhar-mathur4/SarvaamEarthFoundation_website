@@ -7,7 +7,8 @@
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
   }
-  html, body {
+  /* Only on body (not html): set on both, body becomes its own scroll container and the sticky header stops sticking. */
+  body {
     overflow-x: hidden;
   }
   body {
@@ -59,5 +60,16 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+@layer utilities {
+  /* Hide the scrollbar on swipeable rows while keeping them scrollable. */
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
   }
 }

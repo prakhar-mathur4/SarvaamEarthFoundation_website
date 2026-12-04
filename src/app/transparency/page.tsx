@@ -18,7 +18,7 @@ export default function TransparencyPage() {
   return (
     <>
       <Hero
-        image="https://images.unsplash.com/photo-1554224155-6726b3ff858f?q=80&w=2000&auto=format&fit=crop"
+        image="https://images.unsplash.com/photo-1655313893399-e9d607e1d84c?q=80&w=2000&auto=format&fit=crop"
         eyebrow="Transparency"
         title="Everything is on the record."
         subtitle="Annual reports, audited financials, quarterly FCRA disclosures and our governance policies. Publicly available, always."

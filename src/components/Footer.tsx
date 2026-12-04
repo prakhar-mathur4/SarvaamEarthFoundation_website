@@ -49,7 +49,7 @@ export default function Footer() {
         <FooterColumn title="Programs" items={footerNav.programs} />
         <FooterColumn title="Get Involved" items={footerNav.involved} />
 
-        <div>
+        <div className="min-w-0">
           <h3 className="text-ivory font-display text-base font-semibold mb-4">Contact</h3>
           <ul className="space-y-3 text-sm text-ivory/70">
             <li className="flex gap-2">
@@ -66,7 +66,7 @@ export default function Footer() {
             </li>
             <li className="flex gap-2">
               <Mail className="h-4 w-4 mt-0.5 shrink-0" aria-hidden />
-              <a href={`mailto:${site.email.general}`}>{site.email.general}</a>
+              <a href={`mailto:${site.email.general}`} className="break-all">{site.email.general}</a>
             </li>
           </ul>
         </div>

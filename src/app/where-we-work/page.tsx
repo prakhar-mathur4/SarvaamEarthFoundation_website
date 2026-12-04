@@ -18,7 +18,7 @@ export default function WhereWeWorkPage() {
   return (
     <>
       <Hero
-        image="https://images.unsplash.com/photo-1518281420975-50db6e5d0a97?q=80&w=2000&auto=format&fit=crop"
+        image="https://images.unsplash.com/photo-1768052271115-3a01d2b042b9?q=80&w=2000&auto=format&fit=crop"
         eyebrow="Where we work"
         title="Twelve states. Fifty districts. One hundred and fifty villages."
         subtitle="Our footprint is deliberately narrow and deep. We go to a district when we are invited, and we don't leave until the work can be run by someone local."

@@ -25,7 +25,7 @@ export default function ContactPage() {
   return (
     <>
       <Hero
-        image="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=2000&auto=format&fit=crop"
+        image="https://images.unsplash.com/photo-1586618770443-e6f8167fca61?q=80&w=2000&auto=format&fit=crop"
         eyebrow="Contact"
         title="We'd love to hear from you."
         subtitle="Write, call, or walk in. Whichever's easiest."
@@ -54,7 +54,7 @@ export default function ContactPage() {
                 </li>
                 <li className="flex gap-2">
                   <Mail className="h-4 w-4 mt-1 text-brand shrink-0" aria-hidden />
-                  <a href={`mailto:${site.email.general}`}>{site.email.general}</a>
+                  <a href={`mailto:${site.email.general}`} className="break-all">{site.email.general}</a>
                 </li>
               </ul>
             </div>
@@ -62,9 +62,9 @@ export default function ContactPage() {
               <div className="eyebrow mb-3">Reach the right team</div>
               <ul className="divide-y divide-line border-y border-line">
                 {emailContacts.map((c) => (
-                  <li key={c.email} className="py-3 flex items-center justify-between gap-4 text-sm">
+                  <li key={c.email} className="py-3 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-4 text-sm">
                     <span className="text-mute">{c.label}</span>
-                    <a href={`mailto:${c.email}`} className="text-ink font-medium">
+                    <a href={`mailto:${c.email}`} className="text-ink font-medium break-all">
                       {c.email}
                     </a>
                   </li>
