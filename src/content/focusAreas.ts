@@ -53,7 +53,7 @@ export const focusAreas: FocusArea[] = [
     slug: "healthcare",
     title: "Healthcare",
     blurb: "Last-mile maternal, child and adolescent health through a cadre of trained community health workers.",
-    image: "https://images.unsplash.com/photo-1723005315946-4ba11c55de39?q=80&w=1600&auto=format&fit=crop",
+    image: "https://images.unsplash.com/photo-1659718282969-04b841e139db?q=80&w=1600&auto=format&fit=crop",
     challenge:
       "India's rural health infrastructure is stretched thin. Mothers travel hours for antenatal check-ups and nearly one in three children under five is stunted.",
     approach:

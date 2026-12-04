@@ -25,7 +25,7 @@ export const stories: Story[] = [
     title: "Sakhi Sangeeta's first 100 days",
     excerpt:
       "A newly trained community health worker on what it took to convince her village that a pregnant mother should eat four meals a day.",
-    image: "https://images.unsplash.com/photo-1724301964759-374723c8ee7d?q=80&w=1600&auto=format&fit=crop",
+    image: "https://images.unsplash.com/photo-1723005315946-4ba11c55de39?q=80&w=1600&auto=format&fit=crop",
     tag: "Healthcare",
     state: "Jharkhand",
     isVideo: true,

@@ -65,7 +65,7 @@ export const blog: BlogPost[] = [
     date: "2025-07-02",
     readTime: "6 min read",
     category: "Healthcare",
-    image: "https://images.unsplash.com/photo-1724301964759-374723c8ee7d?q=80&w=1600&auto=format&fit=crop",
+    image: "https://images.unsplash.com/photo-1723005315946-4ba11c55de39?q=80&w=1600&auto=format&fit=crop",
   },
   {
     slug: "a-manifesto-for-local-institutions",
