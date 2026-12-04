@@ -17,7 +17,7 @@ export default function WhatWeDoPage() {
   return (
     <>
       <Hero
-        image="https://images.unsplash.com/photo-1616610269931-04d58b579ddf?q=80&w=2000&auto=format&fit=crop"
+        image="https://images.unsplash.com/photo-1661860484441-f48246604d72?q=80&w=2000&auto=format&fit=crop"
         eyebrow="What we do"
         title="Six focus areas. One theory of change."
         subtitle="We work where the needs intersect — because education without health, or livelihoods without institutions, don't hold. Our programmes are designed to reinforce each other."
