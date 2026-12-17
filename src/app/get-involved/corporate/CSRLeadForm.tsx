@@ -17,11 +17,39 @@ export default function CSRLeadForm() {
     message: "",
   });
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
+  // Honeypot: hidden from people, filled by bots. The API drops submissions that have it.
+  const [website, setWebsite] = useState("");
 
-  // NOTE: no backend wired. Would POST to a CRM / HubSpot / email service in production.
-  const submit = (e: React.FormEvent) => {
+  // Saves the enquiry to the team's Google Sheet via /api/csr-lead.
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSent(true);
+    if (sending) return;
+    setSending(true);
+    setError("");
+    try {
+      const res = await fetch("/api/csr-lead", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...state,
+          // Send the readable focus-area name, not its slug.
+          interest: focusAreas.find((f) => f.slug === state.interest)?.title ?? state.interest,
+          website,
+        }),
+      });
+      const result = (await res.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
+      if (!res.ok || !result?.ok) {
+        setError(result?.error ?? "Something went wrong. Please try again.");
+        return;
+      }
+      setSent(true);
+    } catch {
+      setError("We could not reach the server. Please check your connection and try again.");
+    } finally {
+      setSending(false);
+    }
   };
 
   if (sent) {
@@ -66,8 +94,19 @@ export default function CSRLeadForm() {
         />
       </div>
       <TextArea label="Tell us a bit more" value={state.message} onChange={(v) => setState({ ...state, message: v })} />
-      <button type="submit" className="btn-primary w-full">
-        Start the conversation
+      <div className="hidden" aria-hidden>
+        <label>
+          Website
+          <input tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} />
+        </label>
+      </div>
+      {error && (
+        <p role="alert" className="text-sm text-red-700">
+          {error}
+        </p>
+      )}
+      <button type="submit" disabled={sending} className="btn-primary w-full disabled:opacity-60">
+        {sending ? "Sending…" : "Start the conversation"}
       </button>
     </form>
   );

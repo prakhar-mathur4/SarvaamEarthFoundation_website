@@ -38,6 +38,10 @@ npm run lint
 - `/blog`
 - `/privacy`, `/terms`, `/refund-policy`, `/grievance-redressal`, `/cookie-policy`, `/child-protection-policy`
 
+## Pending setup
+
+- **CSR enquiry form and newsletter signup → Google Sheet** — code is in place but the sheet is not connected yet. Steps: [`docs/google-sheet-forms-setup.md`](docs/google-sheet-forms-setup.md).
+
 ## Stubbed for later
 
 Search the codebase for `TODO` and `NOTE` comments.
