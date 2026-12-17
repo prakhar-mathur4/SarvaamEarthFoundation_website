@@ -9,10 +9,6 @@ export const site = {
   url: "https://sarvaamearthfoundation.org",
   email: {
     general: "info@sarvaamearthfoundation.org",
-    donations: "donate@sarvaamearthfoundation.org",
-    media: "press@sarvaamearthfoundation.org",
-    csr: "partner@sarvaamearthfoundation.org",
-    grievance: "grievance@sarvaamearthfoundation.org",
   },
   phone: "+91 74109 59555",
   address: {

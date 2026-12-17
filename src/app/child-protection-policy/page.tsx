@@ -21,7 +21,7 @@ export default function ChildProtectionPage() {
       </p>
       <h2 className="font-display text-2xl">3. Reporting</h2>
       <p>
-        Any concern can be reported in confidence to our Child Protection Officer at <a href="mailto:grievance@sarvaamearthfoundation.org">grievance@sarvaamearthfoundation.org</a>. We act within 24 hours.
+        Any concern can be reported in confidence to our Child Protection Officer at <a href="mailto:info@sarvaamearthfoundation.org">info@sarvaamearthfoundation.org</a>. We act within 24 hours.
       </p>
     </PolicyPage>
   );

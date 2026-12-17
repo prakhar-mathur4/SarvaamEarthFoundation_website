@@ -14,7 +14,7 @@ export default function RefundPage() {
       </p>
       <h2 className="font-display text-2xl">1. Erroneous donations</h2>
       <p>
-        In case of an accidental duplicate or wrong-amount donation, write to <a href="mailto:donate@sarvaamearthfoundation.org">donate@sarvaamearthfoundation.org</a> within 7 days of the transaction with the relevant details. We will process eligible refunds within 10 business days.
+        In case of an accidental duplicate or wrong-amount donation, write to <a href="mailto:info@sarvaamearthfoundation.org">info@sarvaamearthfoundation.org</a> within 7 days of the transaction with the relevant details. We will process eligible refunds within 10 business days.
       </p>
       <h2 className="font-display text-2xl">2. Monthly giving cancellation</h2>
       <p>You can cancel a recurring monthly donation at any time by writing to our donations team. The cancellation will take effect from the next billing cycle.</p>

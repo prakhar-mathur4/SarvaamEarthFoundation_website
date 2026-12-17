@@ -13,13 +13,7 @@ export const metadata: Metadata = {
   description: "Reach Sarvaam Earth Foundation — general enquiries, donations, media, CSR and grievance redressal contacts.",
 };
 
-const emailContacts = [
-  { label: "General enquiries", email: site.email.general },
-  { label: "Donations", email: site.email.donations },
-  { label: "Media & press", email: site.email.media },
-  { label: "CSR & partnerships", email: site.email.csr },
-  { label: "Grievance redressal", email: site.email.grievance },
-];
+const emailContacts = [{ label: "General enquiries", email: site.email.general }];
 
 export default function ContactPage() {
   return (

@@ -26,7 +26,7 @@ export default function PrivacyPage() {
       <h2 className="font-display text-2xl">4. Your rights</h2>
       <p>
         You may request access to, correction or deletion of your personal information at any time by writing to
-        <a href="mailto:grievance@sarvaamearthfoundation.org"> grievance@sarvaamearthfoundation.org</a>.
+        <a href="mailto:info@sarvaamearthfoundation.org"> info@sarvaamearthfoundation.org</a>.
       </p>
       <h2 className="font-display text-2xl">5. Updates</h2>
       <p>This policy may be updated from time to time. Material changes will be communicated on this page.</p>

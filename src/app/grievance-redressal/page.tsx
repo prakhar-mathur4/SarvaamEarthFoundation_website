@@ -14,7 +14,7 @@ export default function GrievancePage() {
       </p>
       <h2 className="font-display text-2xl">1. How to raise a concern</h2>
       <p>
-        Write to our Grievance Officer at <a href="mailto:grievance@sarvaamearthfoundation.org">grievance@sarvaamearthfoundation.org</a> or post to our head office. Please include your name, contact information and a description of the concern.
+        Write to our Grievance Officer at <a href="mailto:info@sarvaamearthfoundation.org">info@sarvaamearthfoundation.org</a> or post to our head office. Please include your name, contact information and a description of the concern.
       </p>
       <h2 className="font-display text-2xl">2. What happens next</h2>
       <p>

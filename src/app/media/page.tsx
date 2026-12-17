@@ -26,7 +26,7 @@ export default function MediaPage() {
         image="https://images.unsplash.com/photo-1552012086-18eece80a2d9?q=80&w=2000&auto=format&fit=crop"
         eyebrow="Media & news"
         title="In the news."
-        subtitle="Press releases, mainstream coverage and the Sarvaam press kit. Media enquiries: press@sarvaamearthfoundation.org"
+        subtitle="Press releases, mainstream coverage and the Sarvaam press kit. Media enquiries: info@sarvaamearthfoundation.org"
       />
 
       <Section tone="ivory">

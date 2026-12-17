@@ -174,8 +174,8 @@ export default function DonationWidget() {
           <div className="font-medium">International (FCRA)</div>
           <p className="text-mute mt-1">
             Overseas donors can contribute via our FCRA-designated account. Write to{" "}
-            <a href="mailto:donate@sarvaamearthfoundation.org" className="underline">
-              donate@sarvaamearthfoundation.org
+            <a href="mailto:info@sarvaamearthfoundation.org" className="underline">
+              info@sarvaamearthfoundation.org
             </a>{" "}
             for details.
           </p>

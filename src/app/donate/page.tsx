@@ -32,12 +32,12 @@ const faqs = [
   {
     question: "What is the refund policy?",
     answer:
-      "Donations are generally final. In case of a demonstrable error (e.g. accidental duplicate transaction), write to donate@sarvaamearthfoundation.org within 7 days and we will process a refund within 10 business days. Full policy at /refund-policy.",
+      "Donations are generally final. In case of a demonstrable error (e.g. accidental duplicate transaction), write to info@sarvaamearthfoundation.org within 7 days and we will process a refund within 10 business days. Full policy at /refund-policy.",
   },
   {
     question: "Can I donate from outside India?",
     answer:
-      "Yes. Sarvaam holds a valid FCRA registration (231660000). Please write to donate@sarvaamearthfoundation.org and we will share our FCRA-designated banking details and compliance documents.",
+      "Yes. Sarvaam holds a valid FCRA registration (231660000). Please write to info@sarvaamearthfoundation.org and we will share our FCRA-designated banking details and compliance documents.",
   },
   {
     question: "Do you issue donation receipts in physical form?",
