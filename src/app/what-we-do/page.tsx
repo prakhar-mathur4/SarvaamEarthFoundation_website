@@ -26,8 +26,9 @@ export default function WhatWeDoPage() {
         <Container>
           {/* Mobile: swipeable horizontal row. md+: grid. */}
           <div className="flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-px-5 no-scrollbar -mx-5 px-5 pb-2 sm:-mx-6 sm:px-6 sm:scroll-px-6 [&>*]:w-[82%] [&>*]:shrink-0 [&>*]:snap-start sm:[&>*]:w-[46%] md:mx-0 md:px-0 md:pb-0 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:[&>*]:w-auto lg:grid-cols-3">
+            {/* Links to the focus-area detail pages are off for now; drop linked={false} to restore. */}
             {focusAreas.map((area) => (
-              <ProgramCard key={area.slug} area={area} />
+              <ProgramCard key={area.slug} area={area} linked={false} />
             ))}
           </div>
         </Container>
