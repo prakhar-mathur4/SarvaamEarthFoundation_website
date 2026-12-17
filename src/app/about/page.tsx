@@ -18,8 +18,7 @@ export default function AboutPage() {
       <Hero
         image="https://images.unsplash.com/photo-1776507178418-b9b689a1ad73?q=80&w=2000&auto=format&fit=crop"
         eyebrow="About Us"
-        title="A foundation built on proximity to the problem."
-        subtitle="We were founded in 2020 on a simple idea — the best development work is done with communities, not for them. Five years on, that is still our only working theory."
+        title="A foundation built around people, committed to the planet."
       />
 
       {/* Founder */}
@@ -85,30 +84,17 @@ export default function AboutPage() {
           <p className="mt-4 font-display text-2xl md:text-3xl leading-snug text-brand">People First, Planet Always</p>
           <div className="mt-8 space-y-5 text-lg text-ink/80 leading-relaxed">
             <p>
-              Sarvaam Earth Foundation is a not-for-profit initiative founded on the belief that human well-being and
-              environmental sustainability are inseparable.
+              At Sarvaam Earth Foundation, we believe that meaningful change begins with understanding the needs of
+              communities and recognising our shared responsibility towards the environment.
             </p>
             <p>
-              Inspired by the Sanskrit word <em>Sarvam</em>, meaning “all” or “everything,” the Foundation embraces a
-              holistic and inclusive approach to development, recognising the interconnectedness of people,
-              communities and the planet.
+              Guided by our philosophy of <em>“People First, Planet Always,”</em> we aspire to work with communities,
+              not merely for them, creating inclusive opportunities while protecting the natural resources that
+              sustain us.
             </p>
             <p>
-              Our focus encompasses environmental conservation, climate action, inclusive education, skill
-              development, community empowerment and sustainable livelihoods.
-            </p>
-            <p>
-              Through meaningful partnerships, grassroots initiatives, awareness programmes and capacity building, we
-              aspire to address social and environmental challenges and create measurable, sustainable and lasting
-              impact.
-            </p>
-            <p>
-              Guided by our philosophy of <em>“People First, Planet Always,”</em> we believe that true progress lies
-              in empowering communities while protecting and preserving our planet.
-            </p>
-            <p>
-              Together, we strive to build a more inclusive, equitable and sustainable world for present and future
-              generations.
+              Our purpose is simple — to empower lives, nurture the planet and build a sustainable future where
+              people and nature thrive together.
             </p>
           </div>
         </Container>

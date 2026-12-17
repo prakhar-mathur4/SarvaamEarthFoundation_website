@@ -30,10 +30,14 @@ export default function Hero({ image, eyebrow, title, subtitle, primary, seconda
         className="object-cover"
       />
       {/* TODO: replace with actual Sarvaam photography */}
-      <div className="absolute inset-0 bg-gradient-to-b from-ink/50 via-ink/30 to-ink/80" />
+      {/* Scrim: text sits on the left, so darken that side heavily and let the photo show through on the right.
+          On phones the text spans the full width, so the whole image gets a heavier wash. */}
+      <div className="absolute inset-0 bg-ink/60 md:bg-ink/30" />
+      <div className="absolute inset-0 hidden md:block bg-gradient-to-r from-ink/90 via-ink/60 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent" />
       <Container className={cn("relative z-10 flex flex-col justify-end min-h-[inherit] py-16 md:py-32", align === "center" && "items-center text-center")}>
         {eyebrow && <div className={cn("eyebrow text-ivory/80 mb-6", align === "center" && "mx-auto")}>{eyebrow}</div>}
-        <h1 className={cn("font-display font-medium text-hero max-w-5xl", align === "center" && "mx-auto")}>
+        <h1 className={cn("font-display font-medium text-hero max-w-4xl [text-wrap:balance]", align === "center" && "mx-auto")}>
           {title}
         </h1>
         {subtitle && (

@@ -8,6 +8,8 @@ const config: Config = {
         brand: {
           DEFAULT: "#0b6f1f",
           dark: "#085518",
+          // Light tint for brand-coloured text on dark photos (the base green is unreadable there).
+          light: "#B4E89B",
         },
         ivory: "#FDFAF3",
         warm: "#F5EFE4",

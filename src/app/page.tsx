@@ -40,7 +40,7 @@ export default function HomePage() {
       <Hero
         image="https://images.unsplash.com/photo-1629872928185-171e13c8e58b?q=80&w=2000&auto=format&fit=crop"
         eyebrow="Sarvaam Earth Foundation"
-        title={<>Building a more equitable world, <em className="not-italic text-brand">one community at a time.</em></>}
+        title={<>Building a more equitable world, <em className="not-italic text-brand-light">one community at a time.</em></>}
         subtitle="We work alongside 150+ communities across 12 Indian states on education, healthcare, livelihoods, women empowerment, environment and grassroots institutions."
         primary={DONATE_ENABLED ? { label: "Donate Now", href: "/donate" } : { label: "Our Work", href: "/what-we-do" }}
         secondary={DONATE_ENABLED ? { label: "Our Work", href: "/what-we-do" } : undefined}
