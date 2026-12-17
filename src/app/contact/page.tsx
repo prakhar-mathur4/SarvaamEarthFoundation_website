@@ -36,7 +36,7 @@ export default function ContactPage() {
           <div className="lg:col-span-2 space-y-10">
             <div>
               <div className="eyebrow mb-3">Head office</div>
-              <h3 className="font-display text-2xl mb-3">New Delhi</h3>
+              <h3 className="font-display text-2xl mb-3">{site.address.city}</h3>
               <ul className="space-y-3 text-mute">
                 <li className="flex gap-2">
                   <MapPin className="h-4 w-4 mt-1 text-brand shrink-0" aria-hidden />
@@ -73,7 +73,7 @@ export default function ContactPage() {
             </div>
             <div className="aspect-[4/3] rounded-2xl bg-warm border border-line flex items-center justify-center text-mute text-sm">
               {/* Google Maps embed goes here */}
-              Map embed goes here (New Delhi office)
+              Map embed goes here ({site.address.city} office)
             </div>
           </div>
           <div className="lg:col-span-3">

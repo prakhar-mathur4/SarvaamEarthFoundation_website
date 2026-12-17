@@ -14,13 +14,13 @@ export const site = {
     csr: "partner@sarvaamearthfoundation.org",
     grievance: "grievance@sarvaamearthfoundation.org",
   },
-  phone: "+91 11 4000 0000",
+  phone: "+91 74109 59555",
   address: {
     line1: "Sarvaam Earth Foundation",
-    line2: "4th Floor, Himalaya House, Connaught Place",
-    city: "New Delhi",
-    state: "Delhi",
-    pin: "110001",
+    line2: "E-698, Nakul Path, Lal Kothi Scheme, Gandhi Nagar",
+    city: "Jaipur",
+    state: "Rajasthan",
+    pin: "302015",
     country: "India",
   },
   compliance: {

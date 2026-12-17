@@ -9,8 +9,6 @@ import StatCounter from "@/components/StatCounter";
 import ProgramCard from "@/components/ProgramCard";
 import StoryCard from "@/components/StoryCard";
 import IndiaMap from "@/components/IndiaMap";
-import CampaignProgress from "@/components/CampaignProgress";
-import LogoWall from "@/components/LogoWall";
 import BadgeStrip from "@/components/BadgeStrip";
 import NewsletterInline from "@/components/NewsletterInline";
 import { focusAreas } from "@/content/focusAreas";
@@ -133,34 +131,6 @@ export default function HomePage() {
             ))}
           </div>
         </Container>
-      </Section>
-
-      {/* Section 8 — Featured Campaign */}
-      <Section tone="warm">
-        <Container>
-          <CampaignProgress
-            title="Educate 1,000 girls this year"
-            excerpt="Across six states, we're committing to keep 1,000 adolescent girls in school with scholarships, learning kits and mentors. Will you join us?"
-            image="https://images.unsplash.com/photo-1572847748080-bac263fae977?q=80&w=1600&auto=format&fit=crop"
-            raised={6240000}
-            goal={10000000}
-            donors={1842}
-            href="/donate"
-          />
-        </Container>
-      </Section>
-
-      {/* Section 9 — Partners */}
-      <Section tone="ivory" size="tight">
-        <Container className="mb-10">
-          <div className="text-center">
-            <div className="eyebrow mb-3">Trusted by</div>
-            <h2 className="font-display text-3xl md:text-4xl tracking-tight">
-              Partnerships that make the work possible.
-            </h2>
-          </div>
-        </Container>
-        <LogoWall />
       </Section>
 
       {/* Section 10 — Recognition & Compliance */}

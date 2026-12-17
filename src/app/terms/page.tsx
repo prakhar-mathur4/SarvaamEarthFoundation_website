@@ -18,7 +18,7 @@ export default function TermsPage() {
       <h2 className="font-display text-2xl">3. Limitation</h2>
       <p>The site is provided "as is". We work hard to keep it accurate but do not warrant that it is error-free or always available.</p>
       <h2 className="font-display text-2xl">4. Jurisdiction</h2>
-      <p>These Terms are governed by the laws of India and subject to the jurisdiction of courts in New Delhi.</p>
+      <p>These Terms are governed by the laws of India and subject to the jurisdiction of courts in Jaipur, Rajasthan.</p>
     </PolicyPage>
   );
 }

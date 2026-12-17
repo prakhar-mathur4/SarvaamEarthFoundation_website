@@ -23,8 +23,8 @@ export default function GrievancePage() {
       </p>
       <h2 className="font-display text-2xl">3. Grievance Officer</h2>
       <p>
-        Ms. Reema Jacob, Grievance Officer, Sarvaam Earth Foundation, 4th Floor, Himalaya House, Connaught Place, New
-        Delhi 110001. +91 11 4000 0000.
+        Ms. Reema Jacob, Grievance Officer, Sarvaam Earth Foundation, E-698, Nakul Path, Lal Kothi
+        Scheme, Gandhi Nagar, Jaipur-302015. +91 74109 59555.
       </p>
     </PolicyPage>
   );
