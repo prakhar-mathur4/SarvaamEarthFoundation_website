@@ -10,12 +10,6 @@ export type Person = {
 
 export const leadership: Person[] = [
   {
-    name: "Arundhati Narayan",
-    role: "Founder & Chairperson",
-    bio: "Three decades across development policy, impact philanthropy and grassroots mobilisation.",
-    image: "https://images.unsplash.com/photo-1637589267610-6c66fc2a086b?q=80&w=600&auto=format&fit=crop",
-  },
-  {
     name: "Vikram Deshpande",
     role: "Chief Executive Officer",
     bio: "Former district collector and public systems reformer. Leads Sarvaam's operations across 12 states.",
