@@ -1,4 +1,4 @@
-// Homepage. Section numbers follow Section 6 of the brief; 4, 7, 8, 9, 11 and 13 have been removed.
+// Homepage. Section numbers follow Section 6 of the brief; 4, 7, 8, 9, 10, 11 and 13 have been removed.
 
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -7,7 +7,6 @@ import Section from "@/components/Section";
 import Hero from "@/components/Hero";
 import ProgramCard from "@/components/ProgramCard";
 import IndiaMap from "@/components/IndiaMap";
-import BadgeStrip from "@/components/BadgeStrip";
 import { focusAreas } from "@/content/focusAreas";
 import { DONATE_ENABLED, VOLUNTEER_ENABLED } from "@/content/site";
 import { cn } from "@/lib/cn";
@@ -104,17 +103,6 @@ export default function HomePage() {
             </Link>
           </div>
           <IndiaMap />
-        </Container>
-      </Section>
-
-      {/* Section 10 — Recognition & Compliance */}
-      <Section tone="warm" size="tight">
-        <Container>
-          <div className="eyebrow mb-3">Recognition & compliance</div>
-          <h2 className="font-display text-3xl md:text-4xl tracking-tight mb-10 max-w-3xl">
-            Accountability is the baseline, not the finish line.
-          </h2>
-          <BadgeStrip />
         </Container>
       </Section>
 
