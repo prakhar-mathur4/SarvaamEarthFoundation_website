@@ -14,7 +14,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/where-we-work",
     "/donate",
     "/get-involved",
-    "/get-involved/corporate",
     "/get-involved/volunteer",
     "/contact",
     "/transparency",

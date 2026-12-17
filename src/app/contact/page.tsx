@@ -1,19 +1,21 @@
-// Contact — address, map placeholder, enquiry form, categorised emails.
+// Contact — office address, phone and email. No forms.
+// /get-involved/corporate redirects here (see next.config.js).
 
 import type { Metadata } from "next";
-import { Mail, Phone, MapPin } from "lucide-react";
+import { ArrowUpRight, Mail, Phone, MapPin } from "lucide-react";
 import Hero from "@/components/Hero";
 import Section from "@/components/Section";
 import Container from "@/components/Container";
-import ContactForm from "./ContactForm";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Reach Sarvaam Earth Foundation — general enquiries, donations, media, CSR and grievance redressal contacts.",
+  description: "Reach Sarvaam Earth Foundation — office address, phone and email.",
 };
 
-const emailContacts = [{ label: "General enquiries", email: site.email.general }];
+const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+  `${site.address.line2}, ${site.address.city} ${site.address.pin}`
+)}`;
 
 export default function ContactPage() {
   return (
@@ -26,52 +28,54 @@ export default function ContactPage() {
       />
 
       <Section tone="ivory">
-        <Container className="grid lg:grid-cols-5 gap-12">
-          <div className="lg:col-span-2 space-y-10">
-            <div>
-              <div className="eyebrow mb-3">Head office</div>
-              <h3 className="font-display text-2xl mb-3">{site.address.city}</h3>
-              <ul className="space-y-3 text-mute">
-                <li className="flex gap-2">
-                  <MapPin className="h-4 w-4 mt-1 text-brand shrink-0" aria-hidden />
-                  <span>
-                    {site.address.line1}
-                    <br />
-                    {site.address.line2}
-                    <br />
-                    {site.address.city} {site.address.pin}
-                  </span>
-                </li>
-                <li className="flex gap-2">
-                  <Phone className="h-4 w-4 mt-1 text-brand shrink-0" aria-hidden />
-                  <a href={`tel:${site.phone.replace(/\s/g, "")}`}>{site.phone}</a>
-                </li>
-                <li className="flex gap-2">
-                  <Mail className="h-4 w-4 mt-1 text-brand shrink-0" aria-hidden />
-                  <a href={`mailto:${site.email.general}`} className="break-all">{site.email.general}</a>
-                </li>
-              </ul>
+        <Container>
+          <div className="eyebrow mb-3">Get in touch</div>
+          <h2 className="font-display text-4xl md:text-5xl tracking-tight max-w-2xl">
+            Partnerships, questions or a visit — reach us directly.
+          </h2>
+
+          <div className="mt-12 grid md:grid-cols-3 gap-6">
+            <div className="rounded-2xl border border-line bg-white p-6 md:p-8 flex flex-col">
+              <div className="h-11 w-11 rounded-full bg-warm text-brand flex items-center justify-center">
+                <MapPin className="h-5 w-5" aria-hidden />
+              </div>
+              <h3 className="mt-6 font-display text-2xl">Office address</h3>
+              <address className="mt-3 not-italic text-mute leading-relaxed flex-1">
+                {site.address.line1}
+                <br />
+                {site.address.line2}
+                <br />
+                {site.address.city}-{site.address.pin}
+              </address>
+              <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className="link-underline mt-6">
+                Open in Google Maps <ArrowUpRight className="h-4 w-4" aria-hidden />
+              </a>
             </div>
-            <div>
-              <div className="eyebrow mb-3">Reach the right team</div>
-              <ul className="divide-y divide-line border-y border-line">
-                {emailContacts.map((c) => (
-                  <li key={c.email} className="py-3 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-4 text-sm">
-                    <span className="text-mute">{c.label}</span>
-                    <a href={`mailto:${c.email}`} className="text-ink font-medium break-all">
-                      {c.email}
-                    </a>
-                  </li>
-                ))}
-              </ul>
+
+            <div className="rounded-2xl border border-line bg-white p-6 md:p-8 flex flex-col">
+              <div className="h-11 w-11 rounded-full bg-warm text-brand flex items-center justify-center">
+                <Phone className="h-5 w-5" aria-hidden />
+              </div>
+              <h3 className="mt-6 font-display text-2xl">Phone</h3>
+              {/* Spacer keeps the number level with the links in the other two cards. */}
+              <div className="flex-1" />
+              <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="link-underline mt-6">
+                {site.phone}
+              </a>
             </div>
-            <div className="aspect-[4/3] rounded-2xl bg-warm border border-line flex items-center justify-center text-mute text-sm">
-              {/* Google Maps embed goes here */}
-              Map embed goes here ({site.address.city} office)
+
+            <div className="rounded-2xl border border-line bg-white p-6 md:p-8 flex flex-col">
+              <div className="h-11 w-11 rounded-full bg-warm text-brand flex items-center justify-center">
+                <Mail className="h-5 w-5" aria-hidden />
+              </div>
+              <h3 className="mt-6 font-display text-2xl">Email</h3>
+              <p className="mt-3 text-mute leading-relaxed flex-1">
+                For partnerships, CSR and general enquiries.
+              </p>
+              <a href={`mailto:${site.email.general}`} className="link-underline mt-6 break-all">
+                {site.email.general}
+              </a>
             </div>
-          </div>
-          <div className="lg:col-span-3">
-            <ContactForm />
           </div>
         </Container>
       </Section>

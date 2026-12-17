@@ -40,7 +40,7 @@ export default function WhereWeWorkPage() {
         eyebrow="Partner with us"
         title="Interested in supporting work in your home state?"
         subtitle="We work with state governments, district administrations and local institutions. Let's talk."
-        cta={{ label: "Get in touch", href: "/get-involved/corporate" }}
+        cta={{ label: "Get in touch", href: "/contact" }}
         tone="ink"
       />
     </>

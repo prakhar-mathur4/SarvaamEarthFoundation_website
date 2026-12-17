@@ -5,7 +5,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { Menu, X, HeartHandshake } from "lucide-react";
+import { Menu, X, ArrowRight } from "lucide-react";
 import { primaryNav, site } from "@/content/site";
 import Container from "./Container";
 import { cn } from "@/lib/cn";
@@ -72,14 +72,10 @@ export default function Header() {
             </Link>
           ))}
         </nav>
-        {/* Volunteer and Donate point at the homepage for now (real targets: /get-involved/volunteer, /donate). Same in the mobile drawer below. */}
+        {/* Single call to action. Volunteer and Donate come back here when their pages are un-hidden. */}
         <div className="hidden lg:flex items-center gap-3">
-          <Link href="/" className="btn-ghost">
-            Volunteer
-          </Link>
-          <Link href="/" className="btn-primary">
-            <HeartHandshake className="h-4 w-4" aria-hidden />
-            Donate
+          <Link href="/contact" className="btn-primary">
+            Partner with us <ArrowRight className="h-4 w-4" aria-hidden />
           </Link>
         </div>
         <button
@@ -122,13 +118,6 @@ export default function Header() {
                 </Link>
               ))}
               <Link
-                href="/"
-                onClick={() => setOpen(false)}
-                className="py-3 text-lg font-display border-b border-line/70"
-              >
-                Volunteer
-              </Link>
-              <Link
                 href="/contact"
                 onClick={() => setOpen(false)}
                 className="py-3 text-lg font-display border-b border-line/70"
@@ -137,9 +126,8 @@ export default function Header() {
               </Link>
             </nav>
             <div className="p-6 border-t border-line">
-              <Link href="/" onClick={() => setOpen(false)} className="btn-primary w-full">
-                <HeartHandshake className="h-4 w-4" aria-hidden />
-                Donate
+              <Link href="/contact" onClick={() => setOpen(false)} className="btn-primary w-full">
+                Partner with us <ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
             </div>
           </div>

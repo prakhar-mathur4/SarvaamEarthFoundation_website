@@ -15,6 +15,8 @@ const nextConfig = {
       // Remove an entry when its page goes live.
       { source: "/donate", destination: "/", permanent: false },
       { source: "/get-involved/volunteer", destination: "/", permanent: false },
+      // The corporate / CSR page is replaced by the contact page.
+      { source: "/get-involved/corporate", destination: "/contact", permanent: false },
     ];
   },
 };

@@ -156,7 +156,7 @@ function StateDialog({ state, onClose }: { state: StatePresence; onClose: () => 
           </dl>
 
           <div className="mt-8 flex flex-col sm:flex-row gap-3">
-            <Link href="/get-involved/corporate" className="btn-primary flex-1 justify-center">
+            <Link href="/contact" className="btn-primary flex-1 justify-center">
               Partner with us
             </Link>
             <button type="button" onClick={onClose} className="btn-ghost flex-1 justify-center">

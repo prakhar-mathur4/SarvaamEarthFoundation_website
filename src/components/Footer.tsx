@@ -1,56 +1,24 @@
-// Five-column site footer with social and legal nav.
+// Site footer: brand blurb, About and Programs columns, contact details, copyright.
 
 import Link from "next/link";
-import { Instagram, Linkedin, Youtube, Facebook, Mail, Phone, MapPin } from "lucide-react";
+import { Mail, Phone, MapPin } from "lucide-react";
 import Container from "./Container";
 import { site, footerNav } from "@/content/site";
 
-// Page links in the footer (nav columns and policy links) are off for now. Set to true to restore.
-const FOOTER_LINKS_ENABLED = false;
-
-const socialIcon = {
-  Instagram,
-  LinkedIn: Linkedin,
-  YouTube: Youtube,
-  X: XIcon,
-  Facebook,
-} as const;
-
-function XIcon(props: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden className={props.className}>
-      <path d="M18.244 2H21l-6.52 7.45L22 22h-6.84l-4.74-6.21L4.8 22H2l6.98-7.98L2 2h6.92l4.3 5.67L18.244 2Zm-1.2 18h1.72L7.04 4H5.22l11.82 16Z" />
-    </svg>
-  );
-}
+// Links to the focus-area detail pages (Programs column) are off for now. Set to true to restore.
+const PROGRAM_LINKS_ENABLED = false;
 
 export default function Footer() {
   return (
     <footer className="bg-ink text-ivory/85">
-      <Container className="py-16 md:py-20 grid grid-cols-2 md:grid-cols-6 gap-10">
+      <Container className="py-16 md:py-20 grid grid-cols-2 md:grid-cols-5 gap-10">
         <div className="col-span-2 md:col-span-2">
           <div className="font-display text-2xl font-semibold text-ivory">{site.name}</div>
           <p className="mt-4 text-sm leading-relaxed max-w-sm text-ivory/70">{site.description}</p>
-          <div className="mt-6 flex items-center gap-3">
-            {site.social.map((s) => {
-              const Icon = socialIcon[s.name as keyof typeof socialIcon];
-              return (
-                <a
-                  key={s.name}
-                  href={s.href}
-                  aria-label={s.name}
-                  className="h-9 w-9 inline-flex items-center justify-center rounded-full border border-ivory/15 hover:bg-ivory hover:text-ink transition"
-                >
-                  <Icon className="h-4 w-4" />
-                </a>
-              );
-            })}
-          </div>
         </div>
 
-        <FooterColumn title="About" items={footerNav.about} />
-        <FooterColumn title="Programs" items={footerNav.programs} />
-        <FooterColumn title="Get Involved" items={footerNav.involved} />
+        <FooterColumn title="About" items={footerNav.about} linked />
+        <FooterColumn title="Programs" items={footerNav.programs} linked={PROGRAM_LINKS_ENABLED} />
 
         <div className="min-w-0">
           <h3 className="text-ivory font-display text-base font-semibold mb-4">Contact</h3>
@@ -76,18 +44,7 @@ export default function Footer() {
       </Container>
 
       <div className="border-t border-ivory/10">
-        <Container className="py-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between text-xs text-ivory/60">
-          <div className="flex flex-wrap gap-4">
-            {footerNav.legal.map((l) =>
-              FOOTER_LINKS_ENABLED ? (
-                <Link key={l.href} href={l.href} className="hover:text-ivory">
-                  {l.label}
-                </Link>
-              ) : (
-                <span key={l.href}>{l.label}</span>
-              )
-            )}
-          </div>
+        <Container className="py-6 text-xs text-ivory/60">
           <div>© {new Date().getFullYear()} {site.name}. All rights reserved.</div>
         </Container>
       </div>
@@ -95,14 +52,23 @@ export default function Footer() {
   );
 }
 
-function FooterColumn({ title, items }: { title: string; items: { label: string; href: string }[] }) {
+function FooterColumn({
+  title,
+  items,
+  linked,
+}: {
+  title: string;
+  items: { label: string; href: string }[];
+  /** When false the items render as plain text. */
+  linked: boolean;
+}) {
   return (
     <div>
       <h3 className="text-ivory font-display text-base font-semibold mb-4">{title}</h3>
       <ul className="space-y-2 text-sm text-ivory/70">
         {items.map((it) => (
           <li key={it.label}>
-            {FOOTER_LINKS_ENABLED ? (
+            {linked ? (
               <Link href={it.href} className="hover:text-ivory">
                 {it.label}
               </Link>

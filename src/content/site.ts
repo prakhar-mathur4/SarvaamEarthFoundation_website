@@ -26,13 +26,6 @@ export const site = {
     fcra: "231660000",
     csr: "CSR00012345",
   },
-  social: [
-    { name: "Instagram", href: "https://instagram.com/sarvaamearth" },
-    { name: "LinkedIn", href: "https://linkedin.com/company/sarvaamearth" },
-    { name: "YouTube", href: "https://youtube.com/@sarvaamearth" },
-    { name: "X", href: "https://x.com/sarvaamearth" },
-    { name: "Facebook", href: "https://facebook.com/sarvaamearth" },
-  ],
 };
 
 // The donate page is hidden for now. While false, every link and call-to-action that leads
@@ -47,8 +40,8 @@ export const primaryNav = [
   { label: "About", href: "/about" },
   { label: "What We Do", href: "/what-we-do" },
   { label: "Where We Work", href: "/where-we-work" },
-  { label: "Get Involved", href: "/get-involved" },
   // Hidden from the header for now; uncomment to restore.
+  // { label: "Get Involved", href: "/get-involved" },
   // { label: "Media", href: "/media" },
   // { label: "Transparency", href: "/transparency" },
 ];
@@ -56,10 +49,7 @@ export const primaryNav = [
 export const footerNav = {
   about: [
     { label: "Our Story", href: "/about" },
-    { label: "Leadership", href: "/about#leadership" },
-    { label: "Board of Trustees", href: "/about#board" },
-    { label: "Awards", href: "/about#awards" },
-    { label: "Careers", href: "/get-involved" },
+    { label: "Founder", href: "/about#founder" },
   ],
   programs: [
     { label: "Education", href: "/what-we-do/education" },
@@ -68,20 +58,5 @@ export const footerNav = {
     { label: "Women Empowerment", href: "/what-we-do/women-empowerment" },
     { label: "Environment", href: "/what-we-do/environment" },
     { label: "Grassroots Institutions", href: "/what-we-do/grassroots" },
-  ],
-  involved: [
-    ...(DONATE_ENABLED ? [{ label: "Donate", href: "/donate" }] : []),
-    { label: "Corporate / CSR", href: "/get-involved/corporate" },
-    ...(VOLUNTEER_ENABLED ? [{ label: "Volunteer", href: "/get-involved/volunteer" }] : []),
-    { label: "Fellowship", href: "/get-involved" },
-    { label: "Newsletter", href: "/#newsletter" },
-  ],
-  legal: [
-    { label: "Privacy Policy", href: "/privacy" },
-    { label: "Terms", href: "/terms" },
-    { label: "Refund Policy", href: "/refund-policy" },
-    { label: "Grievance Redressal", href: "/grievance-redressal" },
-    { label: "Cookie Policy", href: "/cookie-policy" },
-    { label: "Child Protection", href: "/child-protection-policy" },
   ],
 };

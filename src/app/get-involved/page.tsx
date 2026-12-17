@@ -25,7 +25,7 @@ const cards = [
     icon: Building2,
     title: "Corporate / CSR",
     excerpt: "Multi-year partnerships for Indian and global corporates.",
-    href: "/get-involved/corporate",
+    href: "/contact",
     cta: "Partner with us",
   },
   {
