@@ -1,9 +1,12 @@
-// Five-column site footer with compliance line, social, and legal nav.
+// Five-column site footer with social and legal nav.
 
 import Link from "next/link";
 import { Instagram, Linkedin, Youtube, Facebook, Mail, Phone, MapPin } from "lucide-react";
 import Container from "./Container";
 import { site, footerNav } from "@/content/site";
+
+// Page links in the footer (nav columns and policy links) are off for now. Set to true to restore.
+const FOOTER_LINKS_ENABLED = false;
 
 const socialIcon = {
   Instagram,
@@ -75,22 +78,17 @@ export default function Footer() {
       <div className="border-t border-ivory/10">
         <Container className="py-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between text-xs text-ivory/60">
           <div className="flex flex-wrap gap-4">
-            {footerNav.legal.map((l) => (
-              <Link key={l.href} href={l.href} className="hover:text-ivory">
-                {l.label}
-              </Link>
-            ))}
+            {footerNav.legal.map((l) =>
+              FOOTER_LINKS_ENABLED ? (
+                <Link key={l.href} href={l.href} className="hover:text-ivory">
+                  {l.label}
+                </Link>
+              ) : (
+                <span key={l.href}>{l.label}</span>
+              )
+            )}
           </div>
           <div>© {new Date().getFullYear()} {site.name}. All rights reserved.</div>
-        </Container>
-        <Container className="pb-6 text-[11px] text-ivory/50 space-y-1">
-          <div>
-            CIN {site.compliance.cin} · 80G Reg. {site.compliance["80g"]} · 12A Reg. {site.compliance["12a"]} · FCRA {site.compliance.fcra} · CSR {site.compliance.csr}
-          </div>
-          <div>
-            <strong>Fraud notice:</strong> {site.name} does not solicit donations through unofficial channels. Always
-            verify communication via <a href={site.url} className="underline">{site.url}</a>.
-          </div>
         </Container>
       </div>
     </footer>
@@ -103,10 +101,14 @@ function FooterColumn({ title, items }: { title: string; items: { label: string;
       <h3 className="text-ivory font-display text-base font-semibold mb-4">{title}</h3>
       <ul className="space-y-2 text-sm text-ivory/70">
         {items.map((it) => (
-          <li key={it.href}>
-            <Link href={it.href} className="hover:text-ivory">
-              {it.label}
-            </Link>
+          <li key={it.label}>
+            {FOOTER_LINKS_ENABLED ? (
+              <Link href={it.href} className="hover:text-ivory">
+                {it.label}
+              </Link>
+            ) : (
+              it.label
+            )}
           </li>
         ))}
       </ul>

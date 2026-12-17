@@ -5,16 +5,24 @@ import Link from "next/link";
 import { Play } from "lucide-react";
 import type { Story } from "@/content/stories";
 
-export default function StoryCard({ story }: { story: Story }) {
-  return (
-    <Link href={`/media#${story.slug}`} className="group block">
+type Props = {
+  story: Story;
+  /** When false the card is plain content with no link to the story. */
+  linked?: boolean;
+};
+
+export default function StoryCard({ story, linked = true }: Props) {
+  const body = (
+    <>
       <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
         <Image
           src={story.image}
           alt={story.title}
           fill
           sizes="(min-width: 1024px) 33vw, 100vw"
-          className="object-cover transition-transform duration-700 group-hover:scale-105"
+          className={
+            linked ? "object-cover transition-transform duration-700 group-hover:scale-105" : "object-cover"
+          }
         />
         {/* TODO: replace with actual Sarvaam photography */}
         {story.isVideo && (
@@ -29,11 +37,25 @@ export default function StoryCard({ story }: { story: Story }) {
         <span className="px-2.5 py-1 rounded-full bg-warm text-ink/80 border border-line">{story.tag}</span>
         <span className="text-mute">{story.state}</span>
       </div>
-      <h3 className="mt-3 font-display text-xl md:text-2xl leading-snug group-hover:text-brand transition-colors">
+      <h3
+        className={
+          linked
+            ? "mt-3 font-display text-xl md:text-2xl leading-snug group-hover:text-brand transition-colors"
+            : "mt-3 font-display text-xl md:text-2xl leading-snug"
+        }
+      >
         {story.title}
       </h3>
       <p className="mt-2 text-sm text-mute leading-relaxed">{story.excerpt}</p>
-      <span className="mt-4 inline-block text-brand text-sm font-medium">Read story →</span>
+      {linked && <span className="mt-4 inline-block text-brand text-sm font-medium">Read story →</span>}
+    </>
+  );
+
+  if (!linked) return <div className="block">{body}</div>;
+
+  return (
+    <Link href={`/media#${story.slug}`} className="group block">
+      {body}
     </Link>
   );
 }

@@ -8,7 +8,7 @@ export const site = {
     "Sarvaam Earth Foundation is an Indian non-profit working with communities across 12 states on education, healthcare, livelihoods, women empowerment, environment and grassroots institutions.",
   url: "https://sarvaamearthfoundation.org",
   email: {
-    general: "hello@sarvaamearthfoundation.org",
+    general: "info@sarvaamearthfoundation.org",
     donations: "donate@sarvaamearthfoundation.org",
     media: "press@sarvaamearthfoundation.org",
     csr: "partner@sarvaamearthfoundation.org",
@@ -39,13 +39,22 @@ export const site = {
   ],
 };
 
+// The donate page is hidden for now. While false, every link and call-to-action that leads
+// to /donate is removed, and /donate itself redirects home (see next.config.js).
+// To bring donations back: set this to true and delete the redirect in next.config.js.
+export const DONATE_ENABLED = false;
+
+// Same for the Volunteer & Fellowship page (/get-involved/volunteer).
+export const VOLUNTEER_ENABLED = false;
+
 export const primaryNav = [
   { label: "About", href: "/about" },
   { label: "What We Do", href: "/what-we-do" },
   { label: "Where We Work", href: "/where-we-work" },
   { label: "Get Involved", href: "/get-involved" },
-  { label: "Media", href: "/media" },
-  { label: "Transparency", href: "/transparency" },
+  // Hidden from the header for now; uncomment to restore.
+  // { label: "Media", href: "/media" },
+  // { label: "Transparency", href: "/transparency" },
 ];
 
 export const footerNav = {
@@ -65,9 +74,9 @@ export const footerNav = {
     { label: "Grassroots Institutions", href: "/what-we-do/grassroots" },
   ],
   involved: [
-    { label: "Donate", href: "/donate" },
+    ...(DONATE_ENABLED ? [{ label: "Donate", href: "/donate" }] : []),
     { label: "Corporate / CSR", href: "/get-involved/corporate" },
-    { label: "Volunteer", href: "/get-involved/volunteer" },
+    ...(VOLUNTEER_ENABLED ? [{ label: "Volunteer", href: "/get-involved/volunteer" }] : []),
     { label: "Fellowship", href: "/get-involved" },
     { label: "Newsletter", href: "/#newsletter" },
   ],

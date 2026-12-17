@@ -13,6 +13,7 @@ import { focusAreas } from "@/content/focusAreas";
 import { stories } from "@/content/stories";
 import { reports } from "@/content/reports";
 import { partners } from "@/content/partners";
+import { DONATE_ENABLED } from "@/content/site";
 
 export async function generateStaticParams() {
   return focusAreas.map((f) => ({ slug: f.slug }));
@@ -147,12 +148,14 @@ export default function FocusAreaPage({ params }: { params: { slug: string } }) 
         </Container>
       </Section>
 
+      {DONATE_ENABLED && (
       <CTABand
         eyebrow="Donate"
         title={`Fund ${area.title.toLowerCase()} directly.`}
         subtitle="Allocate your contribution to this focus area. 80G receipt issued within 48 hours."
         cta={{ label: "Donate to this programme", href: "/donate" }}
       />
+      )}
     </>
   );
 }

@@ -7,6 +7,7 @@ import Container from "@/components/Container";
 import ProgramCard from "@/components/ProgramCard";
 import CTABand from "@/components/CTABand";
 import { focusAreas } from "@/content/focusAreas";
+import { DONATE_ENABLED } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "What We Do",
@@ -33,12 +34,14 @@ export default function WhatWeDoPage() {
           </div>
         </Container>
       </Section>
+      {DONATE_ENABLED && (
       <CTABand
         eyebrow="Fund the work"
         title="Back one of our focus areas, directly."
         subtitle="Allocate your contribution to a programme, state or specific initiative. Every rupee is tracked."
         cta={{ label: "Donate", href: "/donate" }}
       />
+      )}
     </>
   );
 }

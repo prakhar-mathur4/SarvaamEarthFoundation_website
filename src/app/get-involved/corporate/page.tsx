@@ -4,7 +4,6 @@ import type { Metadata } from "next";
 import Hero from "@/components/Hero";
 import Section from "@/components/Section";
 import Container from "@/components/Container";
-import LogoWall from "@/components/LogoWall";
 import CSRLeadForm from "./CSRLeadForm";
 import { Building2, BarChart3, FileCheck, Globe2 } from "lucide-react";
 
@@ -69,19 +68,7 @@ export default function CorporatePage() {
         </Container>
       </Section>
 
-      <Section tone="warm" size="tight">
-        <Container className="mb-10">
-          <div className="text-center">
-            <div className="eyebrow mb-3">Partners we've worked with</div>
-            <h2 className="font-display text-3xl md:text-4xl tracking-tight">
-              In good company.
-            </h2>
-          </div>
-        </Container>
-        <LogoWall />
-      </Section>
-
-      <Section tone="ivory">
+      <Section tone="warm">
         <Container className="grid lg:grid-cols-2 gap-14 items-start">
           <div>
             <div className="eyebrow mb-3">Start a conversation</div>

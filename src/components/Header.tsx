@@ -72,11 +72,12 @@ export default function Header() {
             </Link>
           ))}
         </nav>
+        {/* Volunteer and Donate point at the homepage for now (real targets: /get-involved/volunteer, /donate). Same in the mobile drawer below. */}
         <div className="hidden lg:flex items-center gap-3">
-          <Link href="/get-involved/volunteer" className="btn-ghost">
+          <Link href="/" className="btn-ghost">
             Volunteer
           </Link>
-          <Link href="/donate" className="btn-primary">
+          <Link href="/" className="btn-primary">
             <HeartHandshake className="h-4 w-4" aria-hidden />
             Donate
           </Link>
@@ -121,7 +122,7 @@ export default function Header() {
                 </Link>
               ))}
               <Link
-                href="/get-involved/volunteer"
+                href="/"
                 onClick={() => setOpen(false)}
                 className="py-3 text-lg font-display border-b border-line/70"
               >
@@ -136,7 +137,7 @@ export default function Header() {
               </Link>
             </nav>
             <div className="p-6 border-t border-line">
-              <Link href="/donate" onClick={() => setOpen(false)} className="btn-primary w-full">
+              <Link href="/" onClick={() => setOpen(false)} className="btn-primary w-full">
                 <HeartHandshake className="h-4 w-4" aria-hidden />
                 Donate
               </Link>

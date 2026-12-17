@@ -11,6 +11,9 @@ import { INDIA_PATHS, INDIA_VIEWBOX } from "@/content/indiaPaths";
 import { statesBySvgId, type StatePresence } from "@/content/states";
 import { cn } from "@/lib/cn";
 
+// State detail popups are off for now. Set to true to make states clickable again.
+const POPUPS_ENABLED = false;
+
 export default function IndiaMap() {
   const [hovered, setHovered] = useState<string | null>(null);
   const [selected, setSelected] = useState<StatePresence | null>(null);
@@ -53,14 +56,14 @@ export default function IndiaMap() {
                   onMouseLeave={() => isActive && setHovered(null)}
                   onFocus={() => isActive && setHovered(p.id)}
                   onBlur={() => isActive && setHovered(null)}
-                  onClick={() => state && setSelected(state)}
-                  tabIndex={isActive ? 0 : -1}
-                  role={isActive ? "button" : undefined}
+                  onClick={() => POPUPS_ENABLED && state && setSelected(state)}
+                  tabIndex={isActive && POPUPS_ENABLED ? 0 : -1}
+                  role={isActive && POPUPS_ENABLED ? "button" : undefined}
                   aria-label={isActive ? `${p.name} — ${state!.flagship}` : p.name}
                   className={cn(
                     "transition-colors duration-150 outline-none",
                     isActive
-                      ? "cursor-pointer fill-brand/80 hover:fill-brand focus-visible:fill-brand stroke-ink/70"
+                      ? cn("fill-brand/80 hover:fill-brand focus-visible:fill-brand stroke-ink/70", POPUPS_ENABLED && "cursor-pointer")
                       : "fill-line stroke-ink/50 pointer-events-none"
                   )}
                   style={{ strokeWidth: 1.1, vectorEffect: "non-scaling-stroke" }}
@@ -81,7 +84,7 @@ export default function IndiaMap() {
         <div>
           <div className="eyebrow mb-3 text-brand">Our state presence</div>
           <h3 className="font-display text-2xl md:text-3xl leading-tight">
-            Click a state to see its programmes and impact
+            {POPUPS_ENABLED ? "Click a state to see its programmes and impact" : "States where we work"}
           </h3>
           <p className="mt-3 text-mute text-sm">
             Highlighted states are where Sarvaam runs active field programmes today.
@@ -95,8 +98,12 @@ export default function IndiaMap() {
                   type="button"
                   onMouseEnter={() => setHovered(s.svgId)}
                   onMouseLeave={() => setHovered(null)}
-                  onClick={() => setSelected(s)}
-                  className="inline-flex items-center gap-2 text-ink/80 hover:text-brand transition-colors"
+                  onClick={() => POPUPS_ENABLED && setSelected(s)}
+                  tabIndex={POPUPS_ENABLED ? 0 : -1}
+                  className={cn(
+                    "inline-flex items-center gap-2 text-ink/80 hover:text-brand transition-colors",
+                    !POPUPS_ENABLED && "cursor-default"
+                  )}
                 >
                   <span
                     aria-hidden
@@ -113,7 +120,7 @@ export default function IndiaMap() {
         </div>
       </div>
 
-      {selected && <StateDialog state={selected} onClose={close} />}
+      {POPUPS_ENABLED && selected && <StateDialog state={selected} onClose={close} />}
     </>
   );
 }

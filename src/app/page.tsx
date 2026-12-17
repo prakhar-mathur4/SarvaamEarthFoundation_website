@@ -16,6 +16,34 @@ import { stories } from "@/content/stories";
 import { headlineStats } from "@/content/stats";
 import { press } from "@/content/press";
 import { blog } from "@/content/blog";
+import { DONATE_ENABLED, VOLUNTEER_ENABLED } from "@/content/site";
+import { cn } from "@/lib/cn";
+
+// "Get involved" cards. Donate and Volunteer drop out while their pages are hidden.
+const involvedCards = [
+  DONATE_ENABLED && {
+    title: "Donate",
+    excerpt: "Fund direct impact on the ground. Every rupee is tracked, reported and tax-deductible under 80G.",
+    cta: "Donate now",
+    href: "/donate",
+  },
+  VOLUNTEER_ENABLED && {
+    title: "Volunteer",
+    excerpt: "Give your time and skills — in-field, in-person or remote. Projects open across the year.",
+    cta: "Explore roles",
+    href: "/get-involved/volunteer",
+  },
+  {
+    title: "Partner",
+    excerpt: "Corporate and CSR partnerships from ₹10 lakh to multi-year, multi-state commitments.",
+    cta: "Partner with us",
+    href: "/get-involved/corporate",
+  },
+].filter((c): c is { title: string; excerpt: string; cta: string; href: string } => Boolean(c));
+
+// Links out of "Stories of change" and "Latest from Sarvaam" (cards and "view all") are off for now.
+// Set to true to restore.
+const STORY_AND_UPDATE_LINKS_ENABLED = false;
 
 export default function HomePage() {
   return (
@@ -26,8 +54,8 @@ export default function HomePage() {
         eyebrow="Sarvaam Earth Foundation"
         title={<>Building a more equitable world, <em className="not-italic text-brand">one community at a time.</em></>}
         subtitle="We work alongside 150+ communities across 12 Indian states on education, healthcare, livelihoods, women empowerment, environment and grassroots institutions."
-        primary={{ label: "Donate Now", href: "/donate" }}
-        secondary={{ label: "Our Work", href: "/what-we-do" }}
+        primary={DONATE_ENABLED ? { label: "Donate Now", href: "/donate" } : { label: "Our Work", href: "/what-we-do" }}
+        secondary={DONATE_ENABLED ? { label: "Our Work", href: "/what-we-do" } : undefined}
         tall
       />
 
@@ -85,8 +113,9 @@ export default function HomePage() {
           </div>
           {/* Mobile: swipeable horizontal row. md+: grid. */}
           <div className="flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-px-5 no-scrollbar -mx-5 px-5 pb-2 sm:-mx-6 sm:px-6 sm:scroll-px-6 [&>*]:w-[82%] [&>*]:shrink-0 [&>*]:snap-start sm:[&>*]:w-[46%] md:mx-0 md:px-0 md:pb-0 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:[&>*]:w-auto lg:grid-cols-3">
+            {/* Links to the focus-area detail pages are off for now; drop linked={false} to restore. */}
             {focusAreas.map((area) => (
-              <ProgramCard key={area.slug} area={area} />
+              <ProgramCard key={area.slug} area={area} linked={false} />
             ))}
           </div>
         </Container>
@@ -120,14 +149,16 @@ export default function HomePage() {
                 The work, in the voice of the people doing it.
               </h2>
             </div>
-            <Link href="/media" className="link-underline">
-              All stories <ArrowRight className="h-4 w-4" aria-hidden />
-            </Link>
+            {STORY_AND_UPDATE_LINKS_ENABLED && (
+              <Link href="/media" className="link-underline">
+                All stories <ArrowRight className="h-4 w-4" aria-hidden />
+              </Link>
+            )}
           </div>
           {/* Mobile: swipeable horizontal row. md+: grid. */}
           <div className="flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-px-5 no-scrollbar -mx-5 px-5 pb-2 sm:-mx-6 sm:px-6 sm:scroll-px-6 [&>*]:w-[82%] [&>*]:shrink-0 [&>*]:snap-start sm:[&>*]:w-[46%] md:mx-0 md:px-0 md:pb-0 md:grid md:gap-10 md:overflow-visible md:[&>*]:w-auto md:grid-cols-2 lg:grid-cols-3">
             {stories.slice(0, 3).map((s) => (
-              <StoryCard key={s.slug} story={s} />
+              <StoryCard key={s.slug} story={s} linked={STORY_AND_UPDATE_LINKS_ENABLED} />
             ))}
           </div>
         </Container>
@@ -152,9 +183,11 @@ export default function HomePage() {
               <div className="eyebrow mb-3">Latest from Sarvaam</div>
               <h2 className="font-display text-4xl md:text-5xl tracking-tight">Recent updates</h2>
             </div>
-            <Link href="/media" className="link-underline">
-              View all updates <ArrowRight className="h-4 w-4" aria-hidden />
-            </Link>
+            {STORY_AND_UPDATE_LINKS_ENABLED && (
+              <Link href="/media" className="link-underline">
+                View all updates <ArrowRight className="h-4 w-4" aria-hidden />
+              </Link>
+            )}
           </div>
           <div className="grid md:grid-cols-3 gap-6">
             <UpdateCard
@@ -187,27 +220,12 @@ export default function HomePage() {
         <Container>
           <div className="eyebrow mb-3 text-white/85">Get involved</div>
           <h2 className="font-display text-4xl md:text-5xl tracking-tight max-w-3xl">
-            Three ways to be part of this work.
+            {{ 1: "Be part of this work.", 2: "Two ways to be part of this work.", 3: "Three ways to be part of this work." }[involvedCards.length]}
           </h2>
-          <div className="mt-12 grid md:grid-cols-3 gap-6">
-            <InvolvedCard
-              title="Donate"
-              excerpt="Fund direct impact on the ground. Every rupee is tracked, reported and tax-deductible under 80G."
-              cta="Donate now"
-              href="/donate"
-            />
-            <InvolvedCard
-              title="Volunteer"
-              excerpt="Give your time and skills — in-field, in-person or remote. Projects open across the year."
-              cta="Explore roles"
-              href="/get-involved/volunteer"
-            />
-            <InvolvedCard
-              title="Partner"
-              excerpt="Corporate and CSR partnerships from ₹10 lakh to multi-year, multi-state commitments."
-              cta="Partner with us"
-              href="/get-involved/corporate"
-            />
+          <div className={cn("mt-12 grid gap-6", { 1: "md:grid-cols-1 max-w-xl", 2: "md:grid-cols-2", 3: "md:grid-cols-3" }[involvedCards.length])}>
+            {involvedCards.map((c) => (
+              <InvolvedCard key={c.title} {...c} />
+            ))}
           </div>
         </Container>
       </Section>
@@ -242,12 +260,23 @@ function UpdateCard({
   href: string;
 }) {
   const formatted = new Date(date).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+  const meta = (
+    <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-mute">
+      <Icon className="h-4 w-4 text-brand" aria-hidden />
+      {kind} · {formatted}
+    </div>
+  );
+  if (!STORY_AND_UPDATE_LINKS_ENABLED) {
+    return (
+      <div className="border border-line rounded-2xl p-6 bg-white">
+        {meta}
+        <h3 className="mt-4 font-display text-xl leading-snug">{title}</h3>
+      </div>
+    );
+  }
   return (
     <Link href={href} className="group border border-line rounded-2xl p-6 bg-white hover:border-brand transition">
-      <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-mute">
-        <Icon className="h-4 w-4 text-brand" aria-hidden />
-        {kind} · {formatted}
-      </div>
+      {meta}
       <h3 className="mt-4 font-display text-xl group-hover:text-brand transition-colors leading-snug">{title}</h3>
       <span className="mt-6 inline-block text-brand text-sm font-medium">Read more →</span>
     </Link>

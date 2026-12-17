@@ -6,10 +6,11 @@ import { HeartHandshake, Building2, Users, GraduationCap } from "lucide-react";
 import Hero from "@/components/Hero";
 import Section from "@/components/Section";
 import Container from "@/components/Container";
+import { DONATE_ENABLED, VOLUNTEER_ENABLED } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Get Involved",
-  description: "Donate, partner, volunteer or apply for a fellowship at Sarvaam Earth Foundation.",
+  description: "Ways to work with Sarvaam Earth Foundation.",
 };
 
 const cards = [
@@ -43,6 +44,11 @@ const cards = [
   },
 ];
 
+// Card links to the donate / corporate / volunteer pages are off for now. Set to true to restore.
+const CARD_LINKS_ENABLED = false;
+
+const cardBase = "group border border-line rounded-3xl p-10 bg-white flex flex-col";
+
 export default function GetInvolvedPage() {
   return (
     <>
@@ -55,20 +61,31 @@ export default function GetInvolvedPage() {
       <Section tone="ivory">
         <Container>
           <div className="grid md:grid-cols-2 gap-6">
-            {cards.map((c) => (
-              <Link
-                key={c.title}
-                href={c.href}
-                className="group border border-line rounded-3xl p-10 bg-white hover:border-brand transition flex flex-col"
-              >
-                <div className="h-12 w-12 rounded-full bg-warm text-brand flex items-center justify-center">
-                  <c.icon className="h-6 w-6" aria-hidden />
+            {cards
+              .filter((c) => DONATE_ENABLED || c.href !== "/donate")
+              // Volunteer and Fellowship both live on the volunteer page.
+              .filter((c) => VOLUNTEER_ENABLED || c.href !== "/get-involved/volunteer")
+              .map((c) => {
+              const body = (
+                <>
+                  <div className="h-12 w-12 rounded-full bg-warm text-brand flex items-center justify-center">
+                    <c.icon className="h-6 w-6" aria-hidden />
+                  </div>
+                  <h2 className="mt-8 font-display text-3xl">{c.title}</h2>
+                  <p className="mt-3 text-mute leading-relaxed flex-1">{c.excerpt}</p>
+                  {CARD_LINKS_ENABLED && <span className="mt-6 text-brand font-medium">{c.cta} →</span>}
+                </>
+              );
+              return CARD_LINKS_ENABLED ? (
+                <Link key={c.title} href={c.href} className={`${cardBase} hover:border-brand transition`}>
+                  {body}
+                </Link>
+              ) : (
+                <div key={c.title} className={cardBase}>
+                  {body}
                 </div>
-                <h2 className="mt-8 font-display text-3xl">{c.title}</h2>
-                <p className="mt-3 text-mute leading-relaxed flex-1">{c.excerpt}</p>
-                <span className="mt-6 text-brand font-medium">{c.cta} →</span>
-              </Link>
-            ))}
+              );
+            })}
           </div>
         </Container>
       </Section>

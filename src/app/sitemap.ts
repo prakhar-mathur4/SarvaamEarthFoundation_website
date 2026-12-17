@@ -2,7 +2,7 @@
 
 import type { MetadataRoute } from "next";
 import { focusAreas } from "@/content/focusAreas";
-import { site } from "@/content/site";
+import { site, DONATE_ENABLED, VOLUNTEER_ENABLED } from "@/content/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = site.url;
@@ -28,7 +28,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/child-protection-policy",
   ];
   const focus = focusAreas.map((f) => `/what-we-do/${f.slug}`);
-  return [...routes, ...focus].map((path) => ({
+  return [...routes, ...focus]
+    .filter((path) => DONATE_ENABLED || path !== "/donate")
+    .filter((path) => VOLUNTEER_ENABLED || path !== "/get-involved/volunteer")
+    .map((path) => ({
     url: `${base}${path}`,
     lastModified: now,
     changeFrequency: "weekly",
